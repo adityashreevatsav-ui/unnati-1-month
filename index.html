@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>For you</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cpolygon fill='%23f2c4d2' points='0,-95 14,-24 70,-62 28,-6 96,10 26,22 52,84 2,30 -44,88 -22,22 -94,28 -30,-4 -72,-66 -12,-26'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter+Tight:wght@400;500;600;700&family=Pinyon+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<!--
+  This file is structure only. All wording, names, dates and image
+  filenames come from the files in /content — edit those instead.
+  Each data-bind="…" below names the entry it is filled from.
+-->
+
+<!-- Hand-drawn marks, reused across the page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow-up" viewBox="0 0 90 60"><path d="M4 50 C 28 56, 58 44, 76 12"/><path d="M58 13 L77 10 L78 29"/></symbol>
+  <symbol id="i-arrow-loop" viewBox="0 0 100 60"><path d="M5 10 C 40 0, 62 38, 42 44 C 26 48, 26 27, 46 29 C 64 31, 78 44, 92 51"/><path d="M78 55 L93 52 L87 38"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 60 90"><path d="M12 5 C 4 32, 18 60, 44 78"/><path d="M27 80 L46 80 L43 61"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 34 64"><path d="M9 14 V46 a8 8 0 0 0 16 0 V12 a5.5 5.5 0 0 0 -11 0 V44 a2.5 2.5 0 0 0 5 0 V16"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="nav__star" href="#home" aria-label="Back to top"><svg class="burst" viewBox="-100 -100 200 200" data-burst="7" data-seed="3"></svg></a>
+  <nav aria-label="Sections">
+    <a href="#home" data-bind="nav.home"></a>
+    <a href="#song" data-bind="nav.song"></a>
+    <a href="#memories" data-bind="nav.memories"></a>
+    <a href="#us" data-bind="nav.us"></a>
+    <a href="#letters" data-bind="nav.letters"></a>
+    <a href="#letter" data-bind="nav.letter"></a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 01 — HOME -->
+  <section id="home" class="hero">
+    <div class="hero__plate">
+      <img class="hero__img" id="hero-img" alt="" width="2000" height="900" fetchpriority="high" decoding="async">
+      <p class="hero__tag mono" id="hero-tag"></p>
+      <h1 class="hero__names script">
+        <span class="hero__name" data-bind="her"></span>
+        <span class="hero__name hero__name--2"><i class="hero__amp">&amp;</i> <span data-bind="him"></span></span>
+      </h1>
+      <p class="hero__edition" data-bind="hero.edition"></p>
+      <p class="hero__foot mono" data-bind="hero.footnote"></p>
+      <p class="hero__intro" data-bind="hero.intro"></p>
+    </div>
+
+    <div class="hero__clock">
+      <svg class="burst hero__burst" viewBox="-100 -100 200 200" data-burst="9" data-seed="12" aria-hidden="true"></svg>
+
+      <div class="hero__head">
+        <span class="idx mono" data-bind="stopwatch.index"></span>
+        <h2 class="display display--md" data-bind="stopwatch.heading"></h2>
+      </div>
+
+      <div class="counter" id="counter" role="timer">
+        <div class="unit"><span class="unit__num" data-unit="years">0</span><span class="unit__label mono" data-bind="stopwatch.years"></span></div>
+        <div class="unit"><span class="unit__num" data-unit="months">0</span><span class="unit__label mono" data-bind="stopwatch.months"></span></div>
+        <div class="unit"><span class="unit__num" data-unit="days">0</span><span class="unit__label mono" data-bind="stopwatch.days"></span></div>
+        <div class="unit"><span class="unit__num" data-unit="hours">00</span><span class="unit__label mono" data-bind="stopwatch.hours"></span></div>
+        <div class="unit"><span class="unit__num" data-unit="minutes">00</span><span class="unit__label mono" data-bind="stopwatch.minutes"></span></div>
+        <div class="unit unit--sec"><span class="unit__num" data-unit="seconds">00</span><span class="unit__label mono" data-bind="stopwatch.seconds"></span></div>
+      </div>
+
+      <div class="hero__since">
+        <p class="mono">[ <span id="since-date"></span> ]</p>
+        <p class="hand hero__counting"><span data-bind="stopwatch.counting"></span>
+          <svg class="ink hero__arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — OUR SONG (a record player) -->
+  <section id="song" class="vinyl">
+    <svg class="burst vinyl__burst" viewBox="-100 -100 200 200" data-burst="10" data-seed="21" aria-hidden="true"></svg>
+
+    <div class="vinyl__text" data-reveal>
+      <span class="idx mono" data-bind="song.index"></span>
+      <h2 class="display display--md" data-bind="song.heading"></h2>
+      <ol class="tracklist">
+        <li>
+          <span class="mono">A1</span>
+          <span><strong class="track__title" data-bind="song.title"></strong><span class="track__artist mono" data-bind="song.artist"></span></span>
+          <span class="mono" id="song-length">—</span>
+        </li>
+      </ol>
+      <p class="hand vinyl__aside"><span data-bind="song.aside"></span>
+        <svg class="ink" aria-hidden="true"><use href="#i-arrow-loop"/></svg>
+      </p>
+    </div>
+
+    <div class="turntable" data-reveal>
+      <p class="hand vinyl__hint" aria-hidden="true"><span data-bind="song.hint"></span>
+        <svg class="ink" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+      </p>
+
+      <div class="sleeve" aria-hidden="true">
+        <img id="song-cover" alt="" loading="lazy" decoding="async" width="1000" height="1000">
+        <span class="sleeve__side">Side A</span>
+        <span class="tape"></span>
+      </div>
+
+      <div class="deck">
+        <span class="deck__mat" aria-hidden="true"></span>
+        <button type="button" class="record" data-toggle aria-label="Play the song">
+          <span class="record__disc">
+            <span class="record__label">
+              <span class="record__names script"><span data-bind="her"></span> &amp; <span data-bind="him"></span></span>
+              <span class="record__side mono">side a · 33⅓</span>
+            </span>
+          </span>
+          <span class="record__sheen"></span>
+        </button>
+        <span class="arm" aria-hidden="true">
+          <span class="arm__rod"></span>
+          <span class="arm__weight"></span>
+          <span class="arm__head"></span>
+          <span class="arm__base"></span>
+        </span>
+        <span class="deck__speed mono" aria-hidden="true">33⅓ rpm</span>
+        <button type="button" class="deck__start" data-toggle aria-label="Play the song"></button>
+      </div>
+
+      <div class="player mono">
+        <button type="button" class="player__btn" id="song-toggle" data-toggle>( play )</button>
+        <input type="range" class="player__seek" id="song-seek" min="0" max="1000" step="1" value="0" aria-label="Position in the song">
+        <span id="song-time">0:00</span>
+      </div>
+      <audio id="song-audio" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <!-- 03 — MEMORIES -->
+  <section id="memories" class="memories">
+    <svg class="burst memories__burst" viewBox="-100 -100 200 200" data-burst="8" data-seed="31" aria-hidden="true"></svg>
+    <header class="sec-head" data-reveal>
+      <h2 class="display" data-bind="memoriesSection.heading"></h2>
+      <p class="sec-head__note mono" data-bind="memoriesSection.note"></p>
+    </header>
+    <div class="mem-grid" id="mem-grid"></div>
+    <p class="hand memories__aside" data-reveal>
+      <svg class="ink" aria-hidden="true"><use href="#i-arrow-loop"/></svg>
+      <span data-bind="memoriesSection.aside"></span>
+    </p>
+  </section>
+
+  <!-- 04 — ABOUT US -->
+  <section id="us" class="about">
+    <div class="about__top">
+      <div class="about__lead" data-reveal>
+        <span class="idx mono" data-bind="about.index"></span>
+        <h2 class="display display--md" data-bind="about.heading"></h2>
+        <div class="beads" id="beads" aria-hidden="true"></div>
+        <span class="sr-only"><span data-bind="her"></span> &amp; <span data-bind="him"></span></span>
+      </div>
+
+      <div class="about__story" id="story" data-reveal></div>
+
+      <div class="about__photos" data-reveal>
+        <figure class="polaroid about__polaroid">
+          <svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>
+          <img id="about-photo" alt="" loading="lazy" decoding="async" width="1000" height="1250">
+          <figcaption class="hand" data-bind="about.photoCaption"></figcaption>
+        </figure>
+        <img class="about__small" id="about-small" alt="" loading="lazy" decoding="async" width="1000" height="1000">
+        <p class="script about__quote" data-bind="about.quote"></p>
+      </div>
+    </div>
+
+    <div class="about__cols" data-reveal>
+      <div>
+        <h3 data-bind="about.littleThingsHeading"></h3>
+        <ul id="little-things" class="dots"></ul>
+      </div>
+      <div>
+        <h3 data-bind="about.insideJokesHeading"></h3>
+        <ul id="inside-jokes" class="pills"></ul>
+        <p class="hand about__dontask"><span data-bind="about.insideJokesNote"></span> <svg class="ink" aria-hidden="true"><use href="#i-arrow-up"/></svg></p>
+      </div>
+      <div>
+        <h3 data-bind="about.usThingsHeading"></h3>
+        <ul id="us-things" class="dots"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LETTERS (switched off for now in content/letters.js) -->
+  <section id="letters" class="letters">
+    <header class="letters__head" data-reveal>
+      <h2 class="display letters__title"><span id="letters-count"></span> <span data-bind="lettersSection.heading"></span></h2>
+      <p class="mono letters__note" data-bind="lettersSection.note"></p>
+    </header>
+    <div class="letters__body">
+      <p class="hand letters__hint" data-reveal><span data-bind="lettersSection.hint"></span>
+        <svg class="ink" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+      </p>
+      <div class="env-grid" id="env-grid"></div>
+      <p class="mono letters__status" id="letters-status"></p>
+    </div>
+  </section>
+
+  <!-- 05 — A LETTER FOR YOU -->
+  <section id="letter" class="final">
+    <header class="final__head" data-reveal>
+      <span class="idx mono" data-bind="letterSection.label"></span>
+      <div class="keys" id="keys" aria-hidden="true"></div>
+      <h2 class="sr-only" data-bind="letterSection.keys"></h2>
+    </header>
+
+    <article class="page" id="page" data-reveal>
+      <span class="page__pin" aria-hidden="true"></span>
+      <p class="page__date mono" data-bind="letterForYou.dateLine"></p>
+      <p class="page__greeting script" data-bind="letterForYou.greeting"></p>
+      <div class="page__body" id="page-body"></div>
+      <p class="page__signoff" data-bind="letterForYou.signoff"></p>
+      <p class="page__signature script" data-bind="letterForYou.signature"></p>
+      <p class="page__ps" data-bind="letterForYou.ps"></p>
+      <div class="page__sealed">
+        <p class="display display--sm" data-bind="letterSection.sealedTitle"></p>
+        <p class="mono"><span data-bind="letterSection.sealedText"></span> <span id="sealed-date"></span>.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__left">
+    <svg class="burst" viewBox="-100 -100 200 200" data-burst="7" data-seed="3" aria-hidden="true"></svg>
+    <span class="mono"><span data-bind="her"></span> &amp; <span data-bind="him"></span></span>
+  </div>
+  <p class="foot__right mono"><span data-bind="footer"></span><br>© <span id="year"></span></p>
+</footer>
+
+<!-- Letter reader -->
+<div class="lm" id="lm" hidden role="dialog" aria-modal="true" aria-labelledby="lm-title">
+  <div class="lm__backdrop" data-close></div>
+  <div class="lm__env" aria-hidden="true">
+    <div class="lm__env-body"><span class="lm__env-no" id="lm-env-no"></span></div>
+    <div class="lm__env-flap"></div>
+  </div>
+  <article class="lm__sheet" id="lm-sheet" tabindex="-1">
+    <header class="lm__top mono">
+      <span id="lm-count"></span>
+      <button type="button" class="lm__close" data-close>( close ✕ )</button>
+    </header>
+    <h3 class="lm__title script" id="lm-title"></h3>
+    <div class="lm__text" id="lm-text"></div>
+    <p class="lm__sign hand" id="lm-sign"></p>
+    <footer class="lm__nav mono">
+      <button type="button" id="lm-prev">← previous</button>
+      <button type="button" id="lm-next">next →</button>
+    </footer>
+  </article>
+</div>
+
+<!-- Content (edit these) -->
+<script src="content/site.js"></script>
+<script src="content/song.js"></script>
+<script src="content/memories.js"></script>
+<script src="content/about.js"></script>
+<script src="content/letters.js"></script>
+<script src="content/letter-for-you.js"></script>
+<!-- Logic (no need to edit) -->
+<script src="js/counter.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/record.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
