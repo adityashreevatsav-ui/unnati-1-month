@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250"><defs><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="10"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 -0.45"/></filter><filter id="b"><feGaussianBlur stdDeviation="22"/></filter><filter id="b2"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#3b3b3b"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient></defs><rect width="1000" height="1250" fill="url(#bg)"/><g fill="#fff">
+<circle cx="479" cy="236" r="98" fill-opacity=".22" filter="url(#b)"/>
+<circle cx="387" cy="952" r="30" fill-opacity=".12" filter="url(#b)"/>
+<circle cx="631" cy="292" r="106" fill-opacity=".08" filter="url(#b2)"/>
+<circle cx="107" cy="720" r="50" fill-opacity=".08" filter="url(#b)"/>
+<circle cx="295" cy="860" r="42" fill-opacity=".26" filter="url(#b)"/>
+<circle cx="555" cy="200" r="82" fill-opacity=".28" filter="url(#b2)"/>
+<circle cx="711" cy="916" r="40" fill-opacity=".12" filter="url(#b)"/>
+<circle cx="99" cy="320" r="56" fill-opacity=".22" filter="url(#b)"/>
+<circle cx="527" cy="684" r="100" fill-opacity=".12" filter="url(#b2)"/>
+<circle cx="507" cy="792" r="52" fill-opacity=".16" filter="url(#b)"/>
+<circle cx="543" cy="868" r="44" fill-opacity=".36" filter="url(#b)"/>
+<circle cx="203" cy="624" r="104" fill-opacity=".28" filter="url(#b2)"/>
+<circle cx="703" cy="348" r="114" fill-opacity=".28" filter="url(#b)"/>
+<circle cx="475" cy="712" r="58" fill-opacity=".22" filter="url(#b)"/>
+<circle cx="759" cy="948" r="72" fill-opacity=".30" filter="url(#b2)"/>
+<circle cx="931" cy="480" r="54" fill-opacity=".18" filter="url(#b)"/>
+</g>
+<rect width="1000" height="1250" filter="url(#g)" opacity=".55"/><text x="40" y="1205" font-family="Courier New, monospace" font-size="26" letter-spacing="3" fill="#fff" fill-opacity=".75">PLACEHOLDER · ABOUT SMALL</text></svg>
